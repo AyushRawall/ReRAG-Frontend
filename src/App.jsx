@@ -1,10 +1,9 @@
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-
-
 import { useState, useEffect, useRef } from "react";
 import { uploadPDF, askQuestion } from "./api";
 import "./App.css";
+import reragHero from "./assets/rerag-hero.jpeg";
 
 function App() {
   const [question, setQuestion] = useState("");
@@ -559,21 +558,34 @@ function App() {
 
         <section className="workspace">
 
-          {/* Welcome Section */}
-          <div className="welcome">
+          {/* Welcome / Hero Section */}
+          <div className="welcome hero-section">
+            <div className="hero-visual">
+              <img src={reragHero} alt="ReRAG retrieval and refinement workflow" />
+            </div>
 
-            <div className="welcome-icon">✦</div>
+            <div className="hero-content">
+              <div className="hero-eyebrow">
+                <span className="hero-eyebrow-dot"></span>
+                RETRIEVAL ENHANCED RAG
+              </div>
 
-            <h1>
-              Welcome to <span>ReRAG</span>
-            </h1>
+              <h1>
+                Welcome to <span>ReRAG</span>
+              </h1>
 
-            <p>
-              Your intelligent research assistant.
-              Upload documents, ask questions, and get answers
-              backed by relevant sources.
-            </p>
+              <p>
+                Your intelligent research assistant with a self-evaluating
+                retrieval pipeline. Upload documents, ask questions, and get
+                answers grounded in relevant context.
+              </p>
 
+              <div className="hero-features">
+                <div><span className="feature-check">✓</span> Retrieve relevant information</div>
+                <div><span className="feature-check">✓</span> Evaluate and refine the context</div>
+                <div><span className="feature-check">✓</span> Generate grounded answers</div>
+              </div>
+            </div>
           </div>
 
           {/* PDF Upload Area */}
@@ -582,34 +594,36 @@ function App() {
             ref={documentSectionRef}
           >
 
-            <div className="upload-icon">↑</div>
+            <div className="upload-panel">
+              <div className="upload-panel-main">
+                <div className="upload-icon">↑</div>
+                <h2>Upload your documents</h2>
+                <p>Add PDFs and let ReRAG help you understand their content.</p>
 
-            <h2>Upload your documents</h2>
+                <div className="upload-guidelines">
+                  <span>PDF files only</span>
+                  <span>Maximum 20 MB per file</span>
+                  <span>Maximum 10 documents</span>
+                </div>
 
-            <p>
-              Add PDFs and let ReRAG help you understand
-              their content.
-            </p>
+                <label className="upload-button">
+                  Choose PDF
+                  <input
+                    type="file"
+                    accept=".pdf,application/pdf"
+                    multiple
+                    hidden
+                    onChange={handleFileUpload}
+                  />
+                </label>
+              </div>
 
-            <div className="upload-guidelines">
-              <span>PDF files only</span>
-              <span>Maximum 20 MB per file</span>
-              <span>Maximum 10 documents</span>
+              <div className="upload-side-note">
+                <div><span className="upload-note-icon">▣</span> PDF files only</div>
+                <div><span className="upload-note-icon">↗</span> Up to 20 MB per file</div>
+                <div><span className="upload-note-icon">＋</span> Up to 10 documents</div>
+              </div>
             </div>
-
-            <label className="upload-button">
-
-              Choose PDF
-
-              <input
-                type="file"
-                accept=".pdf,application/pdf"
-                multiple
-                hidden
-                onChange={handleFileUpload}
-              />
-
-            </label>
 
             {/* Upload Feedback */}
             {documentFeedback && (
@@ -786,9 +800,9 @@ function App() {
                   </div>
 
                   <div className="message-bubble markdown-content">
-                     <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                    {message.content}
-                     </ReactMarkdown>
+                  <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                  {message.content}
+                  </ReactMarkdown>
                   </div>
 
                   <div
@@ -860,3 +874,14 @@ function App() {
 }
 
 export default App;
+
+
+
+
+
+
+
+
+
+
+
